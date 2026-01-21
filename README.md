@@ -1,53 +1,50 @@
-# assistente de AI pra artefact brasil => 
+# read in English: README.md
 
-explicação do que é o projeto:
-mini assistente em python que vai ter que decidir quando usar uma ferramenta (que neste caso é uma calculadora) e quando usar a LLM (claude)
+# ai assistant for artefact brazil => 
 
-## explicaçoes rápidas:
-- eu usei o claude code, com a API da anthropic, simplesmente porque é uma llm que gosto e eu tinha
-créditos por conta de projetos anteriores :') eu ia usar a da openAI, IA esta que gosto igualmente, mas tinha acabado meu dinheiro.
-- tudo como rodar o código pelo terminal está bem explicado aqui abaixo. não fiz uma view e isso será explicado no final, com o 'o que posso melhorar no futuro'
+project explanation:
+a mini python assistant that will have to decide when to use a tool (which in this case is a calculator) and when to use the llm (claude)
 
-## como rodar (passo a passo):
-1 - abrir o terminal do vs code com um control + ''
+## quick notes:
+- i used claude code, with the anthropic api, simply because it's an llm i like and i had
+credits because of previous projects :') i was going to use openai's, an ai that i like just as much, but i had run out of money.
+- everything about how to run the code through the terminal is well explained below. i didn't make a view and this will be explained at the end, with the 'what i can improve in the future'
 
-2 - cria e ativa a venv (acho mais seguro) no terminal:
+# how to run (step by step):
+1 - open the vs code terminal with a control + ''
 
-a - 
+2 - create and activate the venv (i think it's safer) in the terminal: 
 
 ```bash
 python -m venv .venv
 
-b - 
-pra ativar a venv:
+to activate the venv:
 
-.\.venv\Scripts\Activate.ps1
+..venv\scripts\activate.ps1
 
-
-4 - baixe as dependencias. pra isso, dê, no terminal, um:
+4 - download the dependencies. for that, run, in the terminal:
 pip install -r requirements.txt
 
-5 - crie o arquivo .env e coloque sua chave:
+5 - create the .env file and put your key:
 copy .env.example .env
 
-colocarás tua chave aqui:: ANTHROPIC_API_KEY="sua_chave_aqui"
+you will put your key here:: anthropic_api_key="your_key_here"
 
-6 - rode o app no terminal:
+6 - run the app in the terminal:
 python app.py
 
+implementation logic (simplified):
 
+the router tries to identify whether the question looks like math. if it does, it normalizes it in pt-br (for example: if the person writes "vezes" instead of the symbol x or . to symbolize multiplication), tries to evaluate locally with a safe ast (without eval) and if it fails it asks claude to convert the question into an expression. claude, then, evaluates and returns to it the following: it's not math? hey boss, alright. leave it with me then and i'll solve it. i answer. as a precaution we have the final fallback, which is: if it goes wrong in absolutely EVERYTHING, answer via claude too (last resort, so it doesn't crash)
 
-## logica de implementaçao (simplificado):
+example questions:
 
-o router tenta identificar se a pergunta parece matematica. se parecer, ela normaliza em pt-br (por ex: se a pessoa escreve "vezes" ao invés do símbolo x ou . pra simbolizar multiplicação), tenta avaliar localmente com um ast seguro (sem eval) e se falhar ela pede pro claude converter a pergunta p uma expressao. o claude, entao, avalia e retorna pra ela o seguinte: não é matemática? opa, chefe, beleza. deixe comigo então que eu resolvo. eu respondo. por precaucao temos o fallback final, que é: se der ruim em absolutamente TUDO, responde via claude tb (ultimo recurso, p n crashar mesmo)
-
-exemplos de perguntas:
-- quanto é 12 vezes 12? 
+- how much is 12 times 12?
 - 9000 + 303930202
-- quem foi o último rei da frança? (essa eu mesma testei)
+- who was the last king of france? (i tested this one myself)
 
+# with more time what would i do?
 
-## com mais tempo o que eu faria?
-certamente uma view web (ou mobile, um dia, quem sabe?!) bonita com react + ts com input e output, além de um indicador claro de quando caiu na calculadora e quando caiu na LLM. uma coisa baseada em principios de UI/UX (que gosto), mas que senti que fazer um bem feito demandaria muito mais tempo. pra ser user-friendly, entao, tiraria o terminal-only.
+certainly a nice web view (or mobile, one day, who knows?!) with react + ts with input and output, besides a clear indicator of when it fell into the calculator and when it fell into the llm. something based on ui/ux principles (which i like), but i felt that doing a well-made one would demand much more time. to be user-friendly, then, i would remove the terminal-only.
 
-melhorar normalização, remover ruído (isso é de sempre, mas sempre bom melhorar)
+improve normalization, remove noise (this goes on ad eternum, of course, but always good to improve)
